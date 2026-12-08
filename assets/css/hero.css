@@ -4,7 +4,7 @@
   background-color: var(--secondary-background);
   background-image: linear-gradient(var(--hero-grid) 1px, transparent 1px),
                     linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-size: 32px 32px;
 }
 
 .home-intro {
@@ -54,13 +54,26 @@
 .hero { padding: 67px 32px 151.9px; }
 .hero-layout {
   position: relative;
+  isolation: isolate;
   max-width: 1316px;
   margin-inline: auto;
   display: grid;
   grid-template-columns: 674fr 645fr;
   align-items: start;
 }
-.hero-copy { display: flex; flex-direction: column; gap: 20px; position: relative; z-index: 1; }
+.hero-copy { display: flex; flex-direction: column; gap: 20px; position: relative; }
+.hero-copy > * { position: relative; z-index: 1; }
+/* Clear the grid behind the copy, with a soft edge into the page background. */
+.hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  z-index: -1;
+  border-radius: 32px;
+  background: var(--secondary-background);
+  box-shadow: 0 0 32px 24px var(--secondary-background);
+  pointer-events: none;
+}
 .hero-heading-group { display: flex; flex-direction: column; gap: 5px; }
 .hero-eyebrow { color: var(--primary-purple-500); line-height: 20px; }
 .hero h1 { margin: 0; color: var(--hero-ink); }
@@ -97,8 +110,16 @@
 .hero-services { border: 1.5px solid var(--primary-pink-500); background: var(--primary-pink-200); color: var(--primary-pink-500); }
 .hero-services:hover { background: var(--primary-pink-100); }
 .home-intro a:focus-visible { outline: 3px solid var(--primary-purple-700); outline-offset: 5px; }
-.hero-artwork { display: block; width: 100%; height: auto; }
-.hero-spark { position: absolute; top: -33px; left: -86px; pointer-events: none; }
+.hero-artwork {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--secondary-background);
+  box-shadow: 0 0 32px 24px var(--secondary-background);
+  /* Feather the top and sides while keeping the bottom edge unchanged. */
+  clip-path: inset(-100px -100px 0 -100px);
+}
+.hero-spark { position: absolute; top: -33px; left: -86px; z-index: 1; pointer-events: none; }
 
 @media (max-width: 1500px) {
   .hero-spark { width: 54px; height: 54px; top: -52px; left: -16px; }

@@ -56,7 +56,7 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; }
   --radius-lg: 24px;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 body { font-family: var(--font-main); background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; font-size: 1.125rem; letter-spacing: 0.005em; }
 
 .container { max-width: 1300px; margin: 0 auto; padding: 0 24px; }
@@ -257,7 +257,7 @@ section { padding: 80px 0; }
 }
 
 /* ── How it works ── */
-.how-section { background: var(--bg-white); border-radius: 0; }
+.how-section { background: transparent; border-radius: 0; }
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -290,76 +290,17 @@ section { padding: 80px 0; }
 }
 .step p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
 
-/* ── Tools / Integrations ── */
-.tools-section { text-align: center; }
-.tools-grid {
-  display: flex; flex-wrap: wrap; gap: 16px;
-  justify-content: center;
-  margin-top: 40px;
-}
-.tool-badge {
-  width: 64px; height: 64px;
-  border-radius: 18px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.72rem; font-weight: 700;
-  color: #fff;
-  transition: all 0.3s;
-  cursor: default;
-  position: relative;
-}
-.tool-badge:hover { transform: translateY(-4px) scale(1.08); }
-.tool-badge .tool-name {
-  position: absolute; bottom: -22px; left: 50%;
-  transform: translateX(-50%);
-  font-size: 0.72rem; font-weight: 600;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-.tool-badge:nth-child(1) { background: #E8394D; }
-.tool-badge:nth-child(2) { background: #7B61FF; }
-.tool-badge:nth-child(3) { background: #18BFFF; }
-.tool-badge:nth-child(4) { background: #000000; }
-.tool-badge:nth-child(5) { background: #FF4F00; }
-.tool-badge:nth-child(6) { background: #0F9D58; }
-.tool-badge:nth-child(7) { background: #5865F2; }
-.tool-badge:nth-child(8) { background: #FF6B00; }
-.tool-badge:nth-child(9) { background: #2D7FF9; }
-
-.tool-text {
-  padding: 12px 24px;
-  background: var(--bg-white);
-  border: 1.5px solid var(--border);
-  border-radius: 100px;
-  font-size: 0.88rem; font-weight: 600;
-  color: var(--text);
-  transition: all 0.3s;
-}
-.tool-text:hover { border-color: var(--accent-yellow); transform: translateY(-2px); }
-
-.tools-pills {
-  display: flex; flex-wrap: wrap; gap: 12px;
-  justify-content: center;
-  margin-top: 40px;
-}
-
-.tools-annotation {
-  font-family: var(--font-hand);
-  font-size: 1.2rem;
-  color: var(--accent-green);
-  margin-top: 32px;
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-}
-.tools-annotation::before { content: '→'; font-size: 1.3rem; }
-
 /* ── Testimonials ── */
-.proof-section { background: var(--bg-white); }
+.proof-section { background: transparent; }
 .proof-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 .proof-card {
-  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-white);
   border: 1.5px solid rgba(0,0,0,0.05);
   border-radius: var(--radius-lg);
   padding: 28px 24px;
@@ -373,6 +314,7 @@ section { padding: 80px 0; }
 }
 .proof-author {
   display: flex; align-items: center; gap: 12px;
+  margin-top: auto;
 }
 .proof-avatar {
   width: 40px; height: 40px; border-radius: 50%;
@@ -449,7 +391,7 @@ section { padding: 80px 0; }
 }
 .about-tag:nth-child(2) { background: var(--accent-green-light); border-color: rgba(107,203,119,0.3); }
 .about-tag:nth-child(3) { background: var(--accent-purple-light); border-color: rgba(155,143,232,0.3); }
-.about-tag:nth-child(4) { background: var(--accent-orange-light); border-color: rgba(255,140,66,0.3); }
+.about-tag-location { background: var(--primary-pink-100); border-color: var(--primary-pink-300); }
 
 @media (max-width: 900px) {
   .about-inner { flex-direction: column; gap: 36px; padding: 40px 28px; text-align: center; }
@@ -527,7 +469,17 @@ body.contact-open { overflow: hidden; }
   background: var(--bg); color: var(--text);
   box-shadow: var(--shadow-lg); overflow-y: auto;
 }
+/* Reserve the page scrollbar gutter so scroll locking cannot shift the layout. */
+.contact-dialog[open] { animation: contact-fade-in 180ms ease-out; }
 .contact-dialog::backdrop { background: rgba(26,26,46,0.65); }
+.contact-dialog[open]::backdrop { animation: contact-fade-in 180ms ease-out; }
+@keyframes contact-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-dialog[open], .contact-dialog[open]::backdrop { animation: none; }
+}
 .contact-close {
   position: absolute; top: 12px; right: 12px;
   width: 44px; height: 44px; border: none; border-radius: 100px;
@@ -643,9 +595,7 @@ footer {
 <link rel="stylesheet" href="assets/css/services.css">
 <script src="assets/js/services.js" defer></script>
 </head>
-<body>
-
-<div class="home-grid-background">
+<body class="home-grid-background">
 <!-- Home Page V3 — Figma Website Design -->
 <div class="home-intro" id="home">
   <nav class="site-nav" aria-label="Main navigation">
@@ -727,8 +677,6 @@ footer {
   </div>
 </section>
 
-</div><!-- End continuous hero, stats and services grid -->
-
 <!-- How It Works -->
 <section id="how" class="how-section">
   <div class="container section-center">
@@ -753,30 +701,6 @@ footer {
         <p>We go live. I stick around for two weeks to make sure everything runs smoothly and tweak anything that needs adjusting.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- Integrations -->
-<section id="tools" class="tools-section">
-  <div class="container section-center">
-    <div class="section-label">Integrations</div>
-    <h2 class="section-title">Tools I work with</h2>
-    <div class="section-subtitle">Your existing tools, supercharged with AI automation.</div>
-
-    <div class="tools-pills">
-      <span class="tool-text">Make.com</span>
-      <span class="tool-text">Claude API</span>
-      <span class="tool-text">Airtable</span>
-      <span class="tool-text">Notion</span>
-      <span class="tool-text">Zapier</span>
-      <span class="tool-text">Google Sheets</span>
-      <span class="tool-text">MCP</span>
-      <span class="tool-text">OpenAI</span>
-      <span class="tool-text">Webhooks</span>
-      <span class="tool-text">Slack</span>
-      <span class="tool-text">Gmail</span>
-    </div>
-    <div class="tools-annotation">And many more — if it has an API, I can connect it</div>
   </div>
 </section>
 
@@ -837,9 +761,10 @@ footer {
         <p>I work with founders and operators who are serious about scaling. Whether that's connecting your CRM to your inbox, building AI-powered lead pipelines, or creating end-to-end workflows in Make.com — I'm here to make it happen, without the jargon.</p>
         <div class="about-tags">
           <span class="about-tag">Make.com Expert</span>
-          <span class="about-tag">Claude API</span>
-          <span class="about-tag">Airtable</span>
-          <span class="about-tag">Melbourne, AU 🇦🇺</span>
+          <span class="about-tag">Claude</span>
+          <span class="about-tag">Open AI</span>
+          <span class="about-tag">n8n</span>
+          <span class="about-tag about-tag-location">Melbourne, AU 🇦🇺</span>
         </div>
       </div>
     </div>
@@ -904,7 +829,6 @@ footer {
         <h4>Quick Links</h4>
         <a href="#services">Services</a>
         <a href="#how">How It Works</a>
-        <a href="#tools">Integrations</a>
         <a href="#proof">Testimonials</a>
       </div>
       <div class="footer-col">
