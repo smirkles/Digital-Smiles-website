@@ -1,0 +1,56 @@
+/* Diagram plates, migrated from the approved Services in motion mockup. */
+@font-face {
+  font-family: 'Services Recoleta';
+  src: url('../fonts/services-recoleta-medium.otf') format('opentype');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Services Recoleta';
+  src: url('../fonts/services-recoleta-bold.otf') format('opentype');
+  font-weight: 700;
+  font-display: swap;
+}
+.services-plates { letter-spacing: .8px; }
+.services-container { max-width: 1440px; margin: auto; padding: 0 4% 32px; }
+.services-plates .services-eyebrow { color: var(--primary-pink-500); }
+.services-plates .plate-heading { margin: 0 6px 30px; }
+.services-plates .plate-heading h2 { font: 700 45px/1.2 'Services Recoleta', Georgia, serif; margin-top: 4px; margin-bottom: 16px; letter-spacing: 1px; color: #000; }
+.services-plates .plate-heading p { font: 400 16px/20px var(--font-main); letter-spacing: .8px; color: #000; max-width: 661px; margin: -9px 0 0; }
+.services-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.services-plates .service-plate {
+  --ink: #211842; --line: var(--primary-purple-500); --body: #403454; --surface: var(--primary-purple-100);
+  position: relative; display: flex; flex-direction: column-reverse; justify-content: space-between;
+  grid-column: span 2; min-width: 0; min-height: 361px; border-radius: 14px;
+  border: 1px solid #d6d0ee; background: var(--surface); color: var(--ink); overflow: hidden; isolation: isolate;
+}
+.services-plates .service-plate:nth-child(-n+2) { grid-column: span 3; min-height: 300px; }
+.services-plates .service-plate:focus-visible { outline: 3px solid var(--secondary-dark); outline-offset: 3px; }
+.services-plates .copy { position: relative; padding: 25px 29px 12px; }
+.services-plates .copy h3 { font: 500 25px/30px 'Services Recoleta', Georgia, serif; letter-spacing: .8px; }
+.services-plates .copy p { font: 400 16px/20px var(--font-main); letter-spacing: .8px; max-width: 457.5px; margin-top: 11px; color: var(--body); }
+.services-plates .art {
+  position: relative; min-height: 115px; display: flex; align-items: center; justify-content: center;
+  padding: 10px 22px; color: var(--line); background-image: radial-gradient(#6e5ee024 .8px, transparent .8px); background-size: 12px 12px;
+}
+.services-plates .art svg { display: block; width: 100%; height: auto; max-height: 148px; overflow: visible; }
+.services-plates .wire { stroke: currentColor; stroke-opacity: .38; stroke-width: 1.2; fill: none; }
+.services-plates .active .wire { stroke-opacity: .27; }
+.services-plates .packet { fill: currentColor; }
+.services-plates .active .packet { opacity: 0; }
+.services-plates .node { fill: var(--surface); stroke: currentColor; stroke-width: 1.4; }
+.services-plates .halo { fill: currentColor; opacity: .08; }
+.services-plates .annotation, .services-plates .trace { display: none; }
+.services-plates .active .trace { display: block; fill: none; stroke: var(--line); stroke-width: 2; stroke-linecap: butt; }
+.services-plates .example-label { fill: #4d408b; letter-spacing: .8px; font: 400 9px var(--font-main); opacity: .86; }
+.services-plates .drawn-border { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.services-plates .active .drawn-border { display: block; }
+.services-plates .drawn-border path { fill: none; stroke: var(--line); stroke-width: 1.5; }
+@media (max-width: 660px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .services-plates .service-plate:nth-child(n) { grid-column: auto; min-height: 0; }
+  .services-plates .plate-heading { margin: 20px 0 24px; }
+  .services-plates .plate-heading h2 { font-size: 36px; line-height: 1.12; }
+  .services-plates .plate-heading p { margin-top: 12px; }
+  .services-plates .copy { padding: 22px 22px 14px; }
+}

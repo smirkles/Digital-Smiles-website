@@ -31,7 +31,7 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; }
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --bg: #FDF6EE;
+  --bg: var(--secondary-background);
   --bg-white: #FFFFFF;
   --bg-dark: #1A1A2E;
   --bg-dark-card: #242440;
@@ -65,7 +65,7 @@ body { font-family: var(--font-main); background: var(--bg); color: var(--text);
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   padding: 16px 0;
-  background: rgba(253,246,238,0.85);
+  background: rgba(255,248,237,0.85);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
 }
@@ -640,9 +640,12 @@ footer {
 </style>
 <link rel="stylesheet" href="assets/css/figma-typography.css">
 <link rel="stylesheet" href="assets/css/hero.css">
+<link rel="stylesheet" href="assets/css/services.css">
+<script src="assets/js/services.js" defer></script>
 </head>
 <body>
 
+<div class="home-grid-background">
 <!-- Home Page V3 — Figma Website Design -->
 <div class="home-intro" id="home">
   <nav class="site-nav" aria-label="Main navigation">
@@ -707,56 +710,24 @@ footer {
 </section>
 
 <!-- Services / Packages -->
-<section id="services">
-  <div class="container section-center">
-    <div class="section-label">Services</div>
-    <h2 class="section-title">Three ways we can help</h2>
-    <div class="section-subtitle">We offer everything from a strategic audit to a fully engineered system build. Choose the level of support your team needs</div>
-
-    <div class="packages-grid">
-      <!-- Package 1 -->
-      <div class="package">
-        <div class="package-annotation">Start here! ↓</div>
-        <div class="package-icon">⚡</div>
-        <div class="package-name">Automation Audit + Quick Win</div>
-        <p class="package-desc">A focused session to uncover your team's biggest operational bottlenecks—plus one quick-win automation built and running before we're done.</p>
-        <ul class="package-features">
-          <li>30-minute discovery call to map your current processes</li>
-          <li>Written roadmap: 3–5 high-impact automation opportunities/li>
-          <li>One quick-win implementation (e.g. automating lead capture or Slack notifications)</li>
-          <li>ROI and time-savings estimate for each proposed build</li>
-        </ul>
-      </div>
-
-      <!-- Package 2 -->
-      <div class="package">
-        <div class="package-popular">Most Popular</div>
-        <div class="package-icon">🔧</div>
-        <div class="package-name">Done-for-You Workflow Build</div>
-        <p class="package-desc">You describe the bottleneck, I engineer the solution. One core business process fully automated, tested, documented, and handed over to your team.</p>
-        <ul class="package-features">
-          <li>End-to-end workflow build (Make.com, Airtable, AI tools & many more)</li>
-          <li>Tailored entirely to your existing tech stack</li>
-          <li>Complete documentation & team handover guide</li>
-          <li>2 weeks of post-launch monitoring and support</li>
-        </ul>
-      </div>
-
-      <!-- Package 3 -->
-      <div class="package">
-        <div class="package-icon">🧠</div>
-        <div class="package-name">Fractional Automation Partner</div>
-        <p class="package-desc">Treat me as your outsourced operations engineer. I'll keep your systems running flawlessly, optimize what's working, and build new infrastructure as your company scales.</p>
-        <ul class="package-features">
-          <li>Monthly system health checks & performance monitoring</li>
-          <li>Priority support and troubleshooting</li>
-          <li>Ongoing tweaks and optimisations</li>
-          <li>Dedicated hours for new workflow builds as your needs evolve</li>
-        </ul>
-      </div>
+<section id="services" class="services-plates" aria-labelledby="services-heading">
+  <div class="services-container">
+    <div class="plate-heading">
+      <div class="services-eyebrow body-small-uppercase">Services</div>
+      <h2 id="services-heading">What I can do for you</h2>
+      <p>I work with small businesses who have been experimenting with AI and are ready to implement it systematically and reliably within your business.</p>
+    </div>
+    <div class="services-grid">
+      <article class="service-plate" tabindex="0" aria-labelledby="service-title-0"><div class="art" aria-hidden="true"></div><div class="copy"><h3 id="service-title-0">Company Knowledge Base Setup</h3><p>Give your team and AI tools one place to find trusted answers about how your business works.</p></div></article>
+      <article class="service-plate" tabindex="0" aria-labelledby="service-title-1"><div class="art" aria-hidden="true"></div><div class="copy"><h3 id="service-title-1">AI Skill Creation &amp; Reviews</h3><p>Turn your best ways of working into tested instructions anyone on your team can reuse with AI.</p></div></article>
+      <article class="service-plate" tabindex="0" aria-labelledby="service-title-2"><div class="art" aria-hidden="true"></div><div class="copy"><h3 id="service-title-2">Business Workflow Automations</h3><p>Connect the tools you already use so routine work, like logging enquiries and sending follow-ups, happens automatically.</p></div></article>
+      <article class="service-plate" tabindex="0" aria-labelledby="service-title-3"><div class="art" aria-hidden="true"></div><div class="copy"><h3 id="service-title-3">Production Grade AI Agents</h3><p>Build AI agents that handle multi-step tasks, keep a record of what they do and flag decisions that need your team’s judgement.</p></div></article>
+      <article class="service-plate" tabindex="0" aria-labelledby="service-title-4"><div class="art" aria-hidden="true"></div><div class="copy"><h3 id="service-title-4">AI Opportunity Mapping</h3><p>Find the tasks where AI could save your team the most time and decide which one to tackle first.</p></div></article>
     </div>
   </div>
 </section>
+
+</div><!-- End continuous hero, stats and services grid -->
 
 <!-- How It Works -->
 <section id="how" class="how-section">
